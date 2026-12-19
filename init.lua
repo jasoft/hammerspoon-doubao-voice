@@ -116,3 +116,14 @@ _G.f13DiaryHotkey = hs.hotkey.bind({}, "f13", function()
     task:start()
 end)
 diaryLog.i("F13 -> obsidian-typeless-diary 热键已注册")
+
+-- 杀戮尖塔 2：鼠标中键 -> E（结束回合）
+-- 背景：Karabiner 为修复 VXE 高回报率鼠标卡顿，已把该鼠标整体 ignore，
+-- 导致 ~/.config/karabiner/karabiner.json 里那条 "Mouse button 3 to E"
+-- 规则实际永远不会命中（被忽略的设备不进规则引擎）。这里改由
+-- Hammerspoon 在 App 层拦截，不影响鼠标流畅度。
+local mouseToKey = hs.loadSpoon("MouseButtonToKey")
+mouseToKey.config.bindings = {
+    { bundleID = "com.megacrit.SlayTheSpire2", key = "e" },
+}
+mouseToKey:start()
